@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إتمام الطلب | ChronoLux X1</title>
+<meta name="description" content="أكمل طلبك الآن — الدفع عند الاستلام، توصيل لكل ولايات الجزائر.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="images/favicon.png"><!-- REPLACE -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="loading-screen" aria-hidden="true"><div class="loader-seal"><span>CX</span></div></div>
+<div id="cursor-glow"></div>
+
+<header class="site-header mini-header solid">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="mark">CX</span> ChronoLux</a>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">الرجوع للمتجر</a>
+      <a href="contact.html">اتصل بنا</a>
+      <a href="privacy.html">سياسة الخصوصية</a>
+    </nav>
+    <button class="nav-toggle" aria-label="فتح القائمة" aria-expanded="false" id="nav-toggle">☰</button>
+  </div>
+</header>
+
+<section class="section" style="padding-top:var(--s-5)">
+  <div class="container" style="max-width:1080px">
+
+    <div class="progress-steps reveal in">
+      <div class="dotstep active"></div><div class="line"></div>
+      <div class="dotstep"></div><div class="line"></div>
+      <div class="dotstep"></div>
+    </div>
+
+    <div class="section-head center" style="margin-inline:auto;text-align:center;margin-bottom:var(--s-4)">
+      <span class="eyebrow" style="justify-content:center">إتمام الطلب</span>
+      <h1 class="h2">أكمل معلوماتك لإرسال طلبك</h1>
+      <p>الدفع عند الاستلام — لا حاجة لأي بطاقة بنكية.</p>
+    </div>
+
+    <div class="order-grid">
+      <!-- FORM -->
+      <form class="form-card reveal in" id="order-form" novalidate>
+
+        <h3 style="margin-top:0">معلومات الطلب</h3>
+        <div class="field">
+          <label style="position:static;font-size:.85rem;color:var(--text-muted);margin-bottom:.4rem;display:block">الكمية</label>
+          <div class="qty-stepper">
+            <button type="button" id="qty-minus" aria-label="إنقاص">−</button>
+            <input type="number" id="qty" value="1" min="1" readonly>
+            <button type="button" id="qty-plus" aria-label="زيادة">+</button>
+          </div>
+        </div>
+
+        <h3>المعلومات الشخصية</h3>
+        <div class="form-grid-2">
+          <div class="field">
+            <input type="text" id="first-name" placeholder=" " required>
+            <label>الاسم</label>
+            <div class="error-msg">الرجاء إدخال الاسم</div>
+          </div>
+          <div class="field">
+            <input type="text" id="last-name" placeholder=" " required>
+            <label>اللقب</label>
+            <div class="error-msg">الرجاء إدخال اللقب</div>
+          </div>
+        </div>
+        <div class="field">
+          <input type="tel" id="phone" placeholder=" " required inputmode="numeric" maxlength="10">
+          <label>رقم الهاتف (مثال: 0558018038)</label>
+          <div class="error-msg">الرجاء إدخال رقم هاتف جزائري صحيح</div>
+        </div>
+
+        <h3>عنوان التوصيل</h3>
+        <div class="form-grid-2">
+          <div class="field">
+            <select id="wilaya" required>
+              <option value="" disabled selected>اختر الولاية</option>
+              <!-- تُملأ الولايات الـ58 تلقائيًا عبر js/order.js -->
+            </select>
+            <label style="position:static;display:none"></label>
+            <div class="error-msg">الرجاء اختيار الولاية</div>
+          </div>
+          <div class="field">
+            <input type="text" id="city" placeholder=" " required>
+            <label>البلدية / المدينة</label>
+            <div class="error-msg">الرجاء إدخال المدينة</div>
+          </div>
+        </div>
+
+        <h3>طريقة التوصيل</h3>
+        <div class="delivery-options">
+          <label>
+            <input type="radio" name="delivery" value="home" checked>
+            <span><b>التوصيل للمنزل</b><span>يصلك الطلب لباب المنزل</span></span>
+          </label>
+          <label>
+            <input type="radio" name="delivery" value="office">
+            <span><b>الاستلام من المكتب</b><span>تستلم من مكتب التوصيل القريب</span></span>
+          </label>
+        </div>
+
+        <div id="address-field" class="show">
+          <div class="address-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>يرجى كتابة عنوان دقيق (الحي، رقم المنزل، أقرب علامة مميزة) لتسهيل عملية التوصيل.</span>
+          </div>
+          <div class="field">
+            <textarea id="address" placeholder=" "></textarea>
+            <label>العنوان الكامل</label>
+            <div class="error-msg">الرجاء إدخال العنوان الكامل</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-gold btn-block" style="margin-top:.5rem">تأكيد الطلب</button>
+        <p style="text-align:center;color:var(--text-faint);font-size:.8rem;margin-top:.8rem">🔒 معلوماتك محمية بالكامل ولن تُشارك مع أي طرف ثالث.</p>
+      </form>
+
+      <!-- SUMMARY -->
+      <aside class="order-summary reveal in">
+        <div style="display:flex;gap:1rem;align-items:center;margin-bottom:1rem">
+          <!-- REPLACE: صورة مصغرة للمنتج 90x90px -->
+          <img src="images/product-1.jpg" alt="ChronoLux X1" style="width:78px;height:78px;object-fit:cover;border-radius:var(--r-sm)">
+          <div>
+            <b style="display:block">ساعة ChronoLux X1</b>
+            <span class="stars" style="font-size:.8rem">★★★★★ <span style="color:var(--text-muted)">(482)</span></span>
+          </div>
+        </div>
+        <div class="summary-row"><span>الكمية</span><b id="sum-qty" class="num">1</b></div>
+        <div class="summary-row"><span>سعر الوحدة</span><b class="num">12,900 دج</b></div>
+        <div class="summary-row"><span>المجموع الفرعي</span><b id="sum-subtotal" class="num">12,900 دج</b></div>
+        <div class="summary-row"><span>مصاريف التوصيل</span><b class="num">600 دج</b></div>
+        <div class="summary-row total"><span>الإجمالي</span><b id="sum-total" class="num">13,500 دج</b></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <span>© 2026 ChronoLux DZ. جميع الحقوق محفوظة.</span>
+    <span><a href="privacy.html">سياسة الخصوصية</a> · <a href="contact.html">اتصل بنا</a></span>
+  </div>
+</footer>
+
+<div class="fab-group">
+  <a class="fab fab-whatsapp" href="https://wa.me/213558018038" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5.5.2 1 .4 1.3.5.5.2 1 .1 1.4-.1.4-.2 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg>
+  </a>
+  <button class="fab fab-top" aria-label="العودة للأعلى">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/order.js"></script>
+</body>
+</html>
